@@ -319,6 +319,141 @@ Calculate compound interest.
 ### Problem 4: Null Safety Challenge
 Given nullable variables, safely extract and display information without crashes.
 
+##### 📝 Problem Explanation (Added: Jan 28, 2026)
+
+**The Challenge:**
+You have data from a user profile where some fields might be `null` (missing). You need to display this information without causing your app to crash.
+
+**Scenario:**
+```dart
+// User data from a database or API (some fields might be null)
+String? firstName = "John";
+String? lastName = null;      // User didn't provide last name
+int? age = null;              // User didn't provide age
+String? email = "john@example.com";
+String? phone = null;         // User didn't provide phone
+String? city = "New York";
+String? country = null;
+```
+
+**Your Tasks:**
+
+**Task 1: Display Full Name**
+- Combine firstName and lastName
+- If lastName is null, just show firstName
+- If both are null, show "Anonymous User"
+
+```dart
+// Expected outputs:
+// firstName: "John", lastName: null → "John"
+// firstName: "John", lastName: "Doe" → "John Doe"
+// firstName: null, lastName: null → "Anonymous User"
+```
+
+**Task 2: Display Age or Default**
+- Show the age if available
+- If age is null, show "Age not provided"
+- Also calculate and show birth year (currentYear - age)
+- If age is null, show "Birth year unknown"
+
+```dart
+// Expected outputs:
+// age: 25 → "Age: 25, Born: 2001"
+// age: null → "Age not provided, Birth year unknown"
+```
+
+**Task 3: Contact Information**
+- Display email if available, otherwise show "No email"
+- Display phone if available, otherwise show "No phone"
+- Display the length of the email safely (without crashes)
+
+```dart
+// Expected outputs:
+// email: "john@example.com" → "Email: john@example.com (17 characters)"
+// email: null → "Email: No email (0 characters)"
+```
+
+**Task 4: Location String**
+- Combine city and country with a comma
+- If only city exists: show city
+- If only country exists: show country
+- If both null: show "Location unknown"
+
+```dart
+// Expected outputs:
+// city: "New York", country: "USA" → "New York, USA"
+// city: "New York", country: null → "New York"
+// city: null, country: "USA" → "USA"
+// city: null, country: null → "Location unknown"
+```
+
+**Task 5: Safe Chain Access**
+- Create a nullable String that might contain a user's bio
+- Safely get its length
+- Safely get its first character (using string[0])
+- If bio is null or empty, show appropriate defaults
+
+```dart
+String? bio = null;
+// Get length safely without crash
+// Get first character safely without crash
+```
+
+**Operators You Must Use:**
+- `??` (null coalescing)
+- `??=` (null-aware assignment)
+- `?.` (safe navigation)
+- Null checks with `if (variable != null)`
+
+**Solution Hints:**
+```dart
+void main() {
+  String? firstName = "John";
+  String? lastName = null;
+  
+  // Hint for Task 1:
+  String fullName = // Use ?? and string interpolation
+  
+  // Hint for Task 2:
+  int currentYear = 2026;
+  String ageDisplay = age != null 
+    ? "Age: $age, Born: ${currentYear - age}"
+    : // your default message
+  
+  // Hint for Task 3:
+  int emailLength = email?.length ?? 0;
+  
+  // Hint for Task 4 (advanced):
+  String location = (city != null && country != null) 
+    ? "$city, $country"
+    : city ?? country ?? "Location unknown";
+  
+  // Hint for Task 5:
+  String? bio = null;
+  int bioLength = bio?.length ?? 0;
+  String firstChar = bio?.isNotEmpty == true ? bio![0] : "N/A";
+}
+```
+
+**Expected Complete Output:**
+```
+Full Name: John
+Age not provided, Birth year unknown
+Email: john@example.com (17 characters)
+Phone: No phone
+Location: New York
+Bio Length: 0, First Character: N/A
+```
+
+**Create this file:** `problem_04_null_safety.dart` in the practice folder and solve all 5 tasks!
+
+**What You'll Learn:**
+- How to handle missing data safely
+- Real-world null safety patterns
+- Combining multiple null-aware operators
+- Defensive programming techniques
+- Avoiding null pointer crashes
+
 ---
 
 ## 🧠 Interview Questions

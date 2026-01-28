@@ -10,4 +10,9 @@ void main() {
   int number = 420;
   String stringNum = number.toString();
   print(stringNum);
+
+  // String to Double Conversion
+  String price = "53.33";
+  double doublprice = double.parse(price);
+  print(doublprice);
 }
